@@ -7,6 +7,10 @@
 
     <script>
         const params = new URLSearchParams(window.location.search);
+        const pdfUrl = "https://github.com/EliteDiamonHawk/resume/blob/main/resume/resume.pdf";
+        const pdfViewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
+            "https://raw.githubusercontent.com/EliteDiamonHawk/resume/main/resume/resume.pdf"
+        )}`;
 
         if (params.get("format") === "html") {
             window.location.replace(
@@ -47,15 +51,20 @@
 <body>
 
 <main class="viewer-container">
-    <iframe src="https://elitediamonhawk.github.io/resume/resume/resume.pdf">
+    <iframe id="resume-pdf">
         <div class="fallback-message">
             <p>This browser does not support embedded pages.</p>
-            <a href="https://elitediamonhawk.github.io/resume/resume/resume.pdf" target="_parent">
+            <a id="resume-pdf-link" target="_parent">
                 Click here to view the resume.
             </a>
         </div>
     </iframe>
 </main>
+
+<script>
+    document.getElementById("resume-pdf").src = pdfViewerUrl;
+    document.getElementById("resume-pdf-link").href = pdfUrl;
+</script>
 
 </body>
 </html>
